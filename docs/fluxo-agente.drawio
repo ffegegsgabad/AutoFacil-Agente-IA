@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="fluxo-agente" name="Fluxo do agente">
+    <mxGraphModel dx="1220" dy="310" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="mensagem" value="&lt;b&gt;1. Mensagem&lt;/b&gt;&lt;br&gt;o cliente escreve&lt;br&gt;o pedido no terminal&lt;br&gt;&lt;font color=&quot;#52606D&quot;&gt;(portão de entrada)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3FB;strokeColor=#3B5B92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="10" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="llm" value="&lt;b&gt;2. LLM&lt;/b&gt;&lt;br&gt;qwen2.5:1.5b (Ollama)&lt;br&gt;devolve só o horário&lt;br&gt;&lt;font color=&quot;#52606D&quot;&gt;ex.: &quot;14h&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2EEFA;strokeColor=#6B4FA0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="214" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ferramenta" value="&lt;b&gt;3. Ferramenta&lt;/b&gt;&lt;br&gt;ver_horarios_livres()&lt;br&gt;08h · 10h · 14h · 16h" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3FB;strokeColor=#3B5B92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="418" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="validacao" value="&lt;b&gt;4. Validação&lt;/b&gt;&lt;br&gt;o horário está na&lt;br&gt;lista de livres?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4DD;strokeColor=#B7791F;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="622" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="confirmacao" value="&lt;b&gt;5. Confirmação&lt;/b&gt;&lt;br&gt;mostra o resumo e a&lt;br&gt;equipe responde S/N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3FB;strokeColor=#3B5B92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="826" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="salvar" value="&lt;b&gt;6. Salvar&lt;/b&gt;&lt;br&gt;grava em&lt;br&gt;agendamentos.txt&lt;br&gt;&lt;font color=&quot;#52606D&quot;&gt;e anota no agente.log&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#2F7D4A;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="30" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="nao_livre" value="&lt;b&gt;não (ou sem horário)&lt;/b&gt;&lt;br&gt;avisa e mostra os&lt;br&gt;horários livres" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#B03A3A;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="622" y="215" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="nao_salva" value="&lt;b&gt;N: não salva nada&lt;/b&gt;&lt;br&gt;e encerra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#7B8794;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="826" y="215" width="180" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;" edge="1" parent="1" source="mensagem" target="llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;html=1;strokeWidth=2;" edge="1" parent="1" source="llm" target="ferramenta">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=1;html=1;strokeWidth=2;" edge="1" parent="1" source="ferramenta" target="validacao">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="sim" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="validacao" target="confirmacao">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="S" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="confirmacao" target="salvar">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;endFill=1;html=1;strokeWidth=2;" edge="1" parent="1" source="validacao" target="nao_livre">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="nova tentativa (máximo 3; depois encerra com educação)" style="endArrow=block;endFill=1;html=1;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;rounded=0;fontColor=#B03A3A;fontStyle=1;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="nao_livre" target="mensagem">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="N" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="confirmacao" target="nao_salva">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
