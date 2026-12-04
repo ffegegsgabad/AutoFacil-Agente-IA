@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Arquivos criados ao rodar o agente (têm dados de clientes)
+agendamentos.txt
+agente.log

@@ -85,6 +85,22 @@ Agente: Agendamento confirmado para as 14h! Esperamos você na Auto Fácil.
 
 O horário também foi identificado corretamente em 29 de 29 frases variadas, como "4 da tarde", "às oito", "meio dia" e "15h30".
 
+## Prints dos testes
+
+Telas do terminal com o agente rodando com o modelo `qwen2.5:1.5b`. Os prints ficam na pasta [`docs/prints`](docs/prints).
+
+**Teste 1: agendamento confirmado com S.** O agente entende 14h, mostra o resumo, a equipe responde S e o agendamento aparece no `agendamentos.txt`.
+
+![Teste 1: agendamento às 14h confirmado com S e salvo no agendamentos.txt](docs/prints/teste1-confirmado-S.png)
+
+**Teste 2: horário ocupado e limite de tentativas.** Meio-dia, 9h e 18h não estão livres. A cada pedido o agente mostra os horários disponíveis e, na terceira tentativa, encerra com uma mensagem educada.
+
+![Teste 2: três pedidos de horários que não estão livres e encerramento depois de 3 tentativas](docs/prints/teste2-horario-ocupado.png)
+
+**Teste 3: agendamento cancelado com N.** O agente converte "4 da tarde" para 16h, a equipe responde N e nada é salvo: o `agendamentos.txt` continua só com o agendamento do teste 1.
+
+![Teste 3: pedido às 4 da tarde entendido como 16h, recusado com N e não salvo](docs/prints/teste3-cancelado-N.png)
+
 ## Limites do agente
 
 1. **Agenda fixa**: `ver_horarios_livres()` sempre devolve os mesmos horários e não confere o que já foi salvo, então dois clientes podem marcar o mesmo horário.
@@ -101,6 +117,7 @@ docs/
   fluxo-agente.png   # desenho do fluxo
   fluxo-agente.drawio  # mesmo desenho, editável no diagrams.net
   fluxo-agente.svg
+  prints/            # prints dos 3 testes (S, horário ocupado, N)
 ```
 
 ## Ferramentas usadas
